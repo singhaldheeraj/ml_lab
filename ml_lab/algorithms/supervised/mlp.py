@@ -2,23 +2,11 @@
 import numpy as np
 from matplotlib.collections import LineCollection
 
+from ml_lab.algorithms.ann.tools import ACTIVATIONS, softmax
 from ml_lab.core import plotting as P
 from ml_lab.core.base import ClassificationDemo
 from ml_lab.core.params import Choice, Float, Int
 from ml_lab.core.registry import register
-
-ACTIVATIONS = {
-    "relu": (lambda z: np.maximum(z, 0), lambda z, a: (z > 0).astype(float)),
-    "leaky_relu": (lambda z: np.where(z > 0, z, 0.05 * z), lambda z, a: np.where(z > 0, 1.0, 0.05)),
-    "tanh": (np.tanh, lambda z, a: 1 - a ** 2),
-    "sigmoid": (lambda z: 1 / (1 + np.exp(-z)), lambda z, a: a * (1 - a)),
-}
-
-
-def softmax(Z):
-    Z = Z - Z.max(1, keepdims=True)
-    E = np.exp(Z)
-    return E / E.sum(1, keepdims=True)
 
 
 class MLP:
@@ -57,6 +45,7 @@ class MLP:
             if l > 0:
                 dz = (dz @ self.W[l].T) * self.dact(Z[l - 1], A[l])
         loss = -np.mean(np.sum(Y * np.log(A[-1] + 1e-12), 1))
+        loss += 0.5 * l2 * sum(np.sum(W ** 2) for W in self.W)
         return gW, gb, loss
 
     def update(self, gW, gb, lr, optimizer):

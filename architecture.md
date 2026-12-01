@@ -26,6 +26,7 @@ ML Lab is a desktop learning playground built with Tkinter, Matplotlib, and NumP
 | `ml_lab/algorithms/searching/` | One file per searching algorithm; shared trace and visualization modules are underscore-prefixed. |
 | `ml_lab/algorithms/sorting/` | One file per sorting algorithm; shared state, counters, visualization, and tests are underscore-prefixed. |
 | `ml_lab/algorithms/optimization/` | Optimization and loss demos; gradient training reuses the supervised linear-regression model. |
+| `ml_lab/algorithms/ann/` | Reusable neural-network helpers and interactive lessons for neuron fundamentals, architectures, training, generalization, and robotics applications. |
 | `ml_lab/gui/widgets.py` | Reusable Tk parameter panel, tooltips, and scrollable frame. |
 | `ml_lab/selftest.py` | Headless smoke tests for every registered demo and parameter choice. |
 
@@ -44,6 +45,7 @@ For a minimal working example, copy the pattern in `ml_lab/algorithms/_TEMPLATE.
 ## Current categories
 
 - **Supervised:** linear and polynomial regression, regularized regression, logistic regression, perceptron, KNN, Naive Bayes, LDA/QDA, SVM, MLP, trees, forests, AdaBoost, and gradient boosting.
+- **Artificial Neural Networks:** neuron fundamentals, dense/recurrent architectures, perceptron logic gates, activation and loss functions, XOR back-propagation, validation/early stopping, K-fold model selection, numerical gradient checks, and a synthetic robotics motor-fault classifier.
 - **Unsupervised:** K-Means, DBSCAN, mean shift, hierarchical clustering, Gaussian mixtures, self-organizing maps, spectral clustering, PCA, t-SNE, and anomaly detection.
 - **Robotics Demos:** Monte Carlo Localization (particle filter), Kalman GPS/odometry fusion, DBSCAN LiDAR segmentation, Gaussian Naive Bayes terrain recognition, Bayesian occupancy-grid mapping, and Gaussian Process actuator calibration.
 - **Reinforcement Learning:** Q-learning, SARSA, Expected SARSA, Double Q-learning, Monte Carlo control, Dyna-Q, value iteration, and policy iteration in a shared grid-world environment.
@@ -76,6 +78,35 @@ solver or an iterative convergence demonstration.
 python -m unittest ml_lab.algorithms.optimization._tests -v
 python -m ml_lab.selftest optimization
 python -m ml_lab.selftest optimization --choices
+```
+
+## Artificial neural network lessons
+
+The Artificial Neural Networks tab pairs the existing supervised MLP/perceptron and
+optimization demos with focused lessons. Fundamentals exposes weighted inputs, bias,
+activation, and neuron output; architecture displays dense-layer parameter counts and an
+optional recurrent hidden-state connection. The logic-gate lesson contrasts linearly
+separable AND/OR with XOR. The XOR walkthrough visualizes forward/loss/backward/update cycles
+and online, mini-batch, or full-batch training. Activation and loss explorers plot the
+common functions and their derivatives.
+
+Generalization tools compare train/validation histories with patient early stopping, and
+K-fold model selection compares several hidden-layer widths before a one-time held-out test.
+The motor-fault lesson uses synthetic sensor features to demonstrate a robotics application;
+it is not a real fault detector. Shared helpers in `ml_lab/algorithms/ann/tools.py` provide
+stable softmax, activation definitions, parameter counts, sparse cross-entropy, and a
+central-finite-difference gradient checker. The checker uses the same MLP implementation as
+the supervised classifier and supports L2 regularization.
+
+The dedicated `K-Fold Model Selection` demo covers cross-validation; the validation/early
+stopping demo intentionally uses one hold-out split. Existing Optimization demos visualize
+gradient descent, while existing Robotics Demos cover sensor fusion, localization, mapping,
+terrain recognition, and actuator calibration.
+
+```console
+python -m unittest ml_lab.algorithms.ann._tests -v
+python -m ml_lab.selftest algorithms.ann
+python -m ml_lab.selftest algorithms.ann --choices
 ```
 
 ## Searching catalog
